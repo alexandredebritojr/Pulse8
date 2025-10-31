@@ -5,25 +5,20 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B5C880BA-F1A7-412E-8283-5D02A7596234}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pulse8.API", "src\Pulse8.API\Pulse8.API.csproj", "{E9EA39F9-DF07-41A8-8285-8FCFF68CBE24}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pulse8.API", "src\Pulse8.API\Pulse8.API.csproj", "{E9EA39F9-DF07-41A8-8285-8FCFF68CBE24}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pulse8.Domain", "src\Pulse8.Domain\Pulse8.Domain.csproj", "{C702BC7D-2F11-4DEE-8A88-71C1BCEAD8D6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pulse8.Domain", "src\Pulse8.Domain\Pulse8.Domain.csproj", "{C702BC7D-2F11-4DEE-8A88-71C1BCEAD8D6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pulse8.Application", "src\Pulse8.Application\Pulse8.Application.csproj", "{79F31257-2DD1-4C3F-A1E3-F60A20613904}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pulse8.Application", "src\Pulse8.Application\Pulse8.Application.csproj", "{79F31257-2DD1-4C3F-A1E3-F60A20613904}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pulse8.Infrastructure", "src\Pulse8.Infrastructure\Pulse8.Infrastructure.csproj", "{BAFBB573-60C4-44C3-B362-BEC712C25370}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pulse8.Infrastructure", "src\Pulse8.Infrastructure\Pulse8.Infrastructure.csproj", "{BAFBB573-60C4-44C3-B362-BEC712C25370}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{43B691EA-B563-4D96-B1A8-4E94ECD39630}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pulse8.Tests", "tests\Pulse8.Tests\Pulse8.Tests.csproj", "{4239AE90-6C5D-4BDF-A130-6591A16CD939}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{E9EA39F9-DF07-41A8-8285-8FCFF68CBE24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -42,16 +37,14 @@ Global
 		{BAFBB573-60C4-44C3-B362-BEC712C25370}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BAFBB573-60C4-44C3-B362-BEC712C25370}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BAFBB573-60C4-44C3-B362-BEC712C25370}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4239AE90-6C5D-4BDF-A130-6591A16CD939}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4239AE90-6C5D-4BDF-A130-6591A16CD939}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4239AE90-6C5D-4BDF-A130-6591A16CD939}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4239AE90-6C5D-4BDF-A130-6591A16CD939}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{E9EA39F9-DF07-41A8-8285-8FCFF68CBE24} = {B5C880BA-F1A7-412E-8283-5D02A7596234}
 		{C702BC7D-2F11-4DEE-8A88-71C1BCEAD8D6} = {B5C880BA-F1A7-412E-8283-5D02A7596234}
 		{79F31257-2DD1-4C3F-A1E3-F60A20613904} = {B5C880BA-F1A7-412E-8283-5D02A7596234}
 		{BAFBB573-60C4-44C3-B362-BEC712C25370} = {B5C880BA-F1A7-412E-8283-5D02A7596234}
-		{4239AE90-6C5D-4BDF-A130-6591A16CD939} = {43B691EA-B563-4D96-B1A8-4E94ECD39630}
 	EndGlobalSection
 EndGlobal
