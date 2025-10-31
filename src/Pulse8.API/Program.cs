@@ -79,13 +79,25 @@ public class Program
         // Add Authorization
         builder.Services.AddAuthorization();
 
+        // Add CORS - lê origins permitidos de variáveis de ambiente ou configuração
+        var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? new[] { "http://localhost:3000", "https://localhost:3000" };
+
+        // Se houver variável de ambiente ALLOWED_ORIGINS (formato: "url1,url2,url3")
+        var envOrigins = Environment.GetEnvironmentVariable("ALLOWED_ORIGINS");
+        if (!string.IsNullOrEmpty(envOrigins))
+        {
+            allowedOrigins = envOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(o => o.Trim())
+                .ToArray();
+        }
 
         // Add CORS
         builder.Services.AddCors(options =>
         {
             options.AddPolicy("AllowAll", policy =>
             {
-                policy.WithOrigins("http://localhost:3000", "https://localhost:3000")
+                policy.WithOrigins(allowedOrigins)
                       .AllowAnyMethod()
                       .AllowAnyHeader()
                       .AllowCredentials();
