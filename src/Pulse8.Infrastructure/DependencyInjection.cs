@@ -20,7 +20,7 @@ public static class DependencyInjection
         connectionString += ";SSL Mode=Require;Trust Server Certificate=true;";
         // Database
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseNpgsql());
+            options.UseNpgsql(connectionString));
 
         services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
 
