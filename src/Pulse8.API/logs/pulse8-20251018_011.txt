@@ -1,0 +1,100 @@
+2025-10-18 17:10:50.995 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:10:51.840 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 17:10:52.318 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:10:52.403 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:10:52.613 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:10:52.637 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:10:52.650 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:10:52.671 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:10:52.687 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:20:02.421 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:20:02.473 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:20:02.484 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:20:02.511 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:20:02.521 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:20:02.533 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:20:02.546 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:20:02.558 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:25:54.135 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:25:54.174 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:25:54.182 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:25:54.191 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:25:54.200 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:25:54.211 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:25:54.219 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:25:54.229 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:26:03.004 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:26:03.019 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:26:03.027 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:26:03.039 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:26:03.047 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:26:03.058 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:26:03.067 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:26:03.080 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:33:24.661 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:33:24.670 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:33:24.678 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:33:24.686 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:33:24.693 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:33:24.700 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:33:24.706 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:33:24.713 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:35:08.629 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:35:08.664 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:35:08.706 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:35:08.718 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:35:08.730 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:35:08.745 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:35:08.754 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:35:08.765 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:36:02.894 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:36:02.903 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:36:02.910 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:36:02.920 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:36:02.927 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:36:02.936 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:36:02.944 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:36:02.955 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:37:24.492 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:37:24.500 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:37:24.513 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:37:24.524 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:37:24.530 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:37:24.542 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:37:24.548 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:37:24.560 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:45:51.968 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:45:51.978 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:45:51.986 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:45:51.995 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:45:54.165 -03:00 [INF] Recebida requisição de login para string@gmail.com
+2025-10-18 17:45:54.176 -03:00 [INF] Tentativa de login para string@gmail.com
+2025-10-18 17:45:54.201 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 17:45:54.374 -03:00 [INF] Login bem-sucedido para string@gmail.com
+2025-10-18 17:45:54.378 -03:00 [INF] Login realizado com sucesso para string@gmail.com
+2025-10-18 17:45:55.617 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:45:55.626 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 17:45:55.632 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 17:45:55.640 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:15:22.450 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:15:23.341 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 18:15:23.822 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:15:23.907 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:15:24.012 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:15:24.494 -03:00 [INF] Recebida requisição de login para string@gmail.com
+2025-10-18 18:15:24.504 -03:00 [INF] Tentativa de login para string@gmail.com
+2025-10-18 18:15:24.547 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 18:15:24.924 -03:00 [INF] Login bem-sucedido para string@gmail.com
+2025-10-18 18:15:24.930 -03:00 [INF] Login realizado com sucesso para string@gmail.com
+2025-10-18 18:15:26.764 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:15:26.828 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:15:26.845 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:15:26.871 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:17:51.255 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:17:51.281 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:17:51.295 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:17:51.319 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:17:51.330 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:17:51.348 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 18:17:51.362 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 18:17:51.388 -03:00 [INF] Usuário encontrado: string@gmail.com

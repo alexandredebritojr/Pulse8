@@ -1,0 +1,14 @@
+2025-10-18 10:48:52.982 -03:00 [INF] Recebida requisição de login para string@gmail.com
+2025-10-18 10:48:53.081 -03:00 [INF] Tentativa de login para string@gmail.com
+2025-10-18 10:48:53.490 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 10:48:53.850 -03:00 [WRN] Senha incorreta para string@gmail.com
+2025-10-18 10:48:53.855 -03:00 [WRN] Login falhou para string@gmail.com: Credenciais inválidas
+2025-10-18 10:48:57.564 -03:00 [INF] Recebida requisição de login para string@gmail.com
+2025-10-18 10:48:57.570 -03:00 [INF] Tentativa de login para string@gmail.com
+2025-10-18 10:48:57.890 -03:00 [INF] Login bem-sucedido para string@gmail.com
+2025-10-18 10:48:57.894 -03:00 [INF] Login realizado com sucesso para string@gmail.com
+2025-10-18 10:48:58.506 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 10:48:58.568 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 10:48:58.583 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 10:48:58.600 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 10:48:58.612 -03:00 [INF] Usuário encontrado: string@gmail.com

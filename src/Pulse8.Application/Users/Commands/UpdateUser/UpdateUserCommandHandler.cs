@@ -1,0 +1,77 @@
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Pulse8.Application.Common.Interfaces;
+using Pulse8.Application.Common.Models;
+using Pulse8.Domain.Entities;
+
+namespace Pulse8.Application.Users.Commands.UpdateUser;
+
+public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Result<Guid>>
+{
+    private readonly IApplicationDbContext _context;
+    private readonly ICurrentUserService _currentUserService;
+
+    public UpdateUserCommandHandler(IApplicationDbContext context, ICurrentUserService currentUserService)
+    {
+        _context = context;
+        _currentUserService = currentUserService;
+    }
+
+    public async Task<Result<Guid>> Handle(UpdateUserCommand request, CancellationToken cancellationToken)
+    {
+        if (!_currentUserService.IsAuthenticated)
+        {
+            return Result<Guid>.Failure("User not authenticated.");
+        }
+
+        var user = await _context.Users
+            .FirstOrDefaultAsync(u => u.Id == request.Id, cancellationToken);
+
+        if (user == null)
+        {
+            return Result<Guid>.Failure("User not found.");
+        }
+
+        // Verificar se já existe outro usuário com o mesmo email
+        var existingUser = await _context.Users
+            .FirstOrDefaultAsync(u => u.Email == request.Email && 
+                                    u.Id != request.Id, cancellationToken);
+
+        if (existingUser != null)
+        {
+            return Result<Guid>.Failure("Já existe um usuário com este email.");
+        }
+
+        // Verificar se a organização existe
+        var organization = await _context.Organizations
+            .FirstOrDefaultAsync(o => o.Id == request.OrganizationId, cancellationToken);
+
+        if (organization == null)
+        {
+            return Result<Guid>.Failure("Organization not found.");
+        }
+
+        // Role validation removed - using enum instead
+
+        user.FirstName = request.FirstName;
+        user.LastName = request.LastName;
+        user.Email = request.Email;
+        user.Phone = request.Phone;
+        user.Document = request.Document;
+        user.ProfilePicture = request.ProfilePicture;
+        user.Status = request.Status;
+
+        // Atualizar associação com organização
+        var userOrganization = user.UserOrganizations.FirstOrDefault();
+        if (userOrganization != null)
+        {
+            userOrganization.OrganizationId = request.OrganizationId;
+            userOrganization.Type = (UserOrganizationType)request.RoleId; // Convert int to enum
+        }
+
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return Result<Guid>.Success(user.Id);
+    }
+}
+

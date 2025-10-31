@@ -1,0 +1,11 @@
+C:\Users\DELL\src\Pulse8.Domain\bin\Debug\net8.0\Pulse8.Domain.deps.json
+C:\Users\DELL\src\Pulse8.Domain\bin\Debug\net8.0\Pulse8.Domain.dll
+C:\Users\DELL\src\Pulse8.Domain\bin\Debug\net8.0\Pulse8.Domain.pdb
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\Pulse8.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\Pulse8.Domain.AssemblyInfoInputs.cache
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\Pulse8.Domain.AssemblyInfo.cs
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\Pulse8.Domain.csproj.CoreCompileInputs.cache
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\Pulse8.Domain.dll
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\refint\Pulse8.Domain.dll
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\Pulse8.Domain.pdb
+C:\Users\DELL\src\Pulse8.Domain\obj\Debug\net8.0\ref\Pulse8.Domain.dll

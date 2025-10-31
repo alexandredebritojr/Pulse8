@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  postgres:
+    # Usando mirror brasileiro do PostgreSQL
+    image: postgres:15-alpine
+    container_name: pulse8-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: Pulse8Db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - pulse8-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d Pulse8Db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Configurações de rede para melhor conectividade
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    extra_hosts:
+      - "registry-1.docker.io:54.164.96.67"
+
+  pgadmin:
+    # Usando mirror alternativo
+    image: dpage/pgadmin4:latest
+    container_name: pulse8-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@pulse8.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - pulse8-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  pulse8-network:
+    driver: bridge
+
+
+
+
+
+
+
+

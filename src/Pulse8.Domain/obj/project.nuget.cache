@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "teIKhvRv763kTsIFK/iZ7Rlmx2FMqWELeukiOn7u1ROthgDSm/nqs7+e6YT7Ea5ApHWX/9Q1om0gfWBB4XwfKQ==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\DELL\\src\\Pulse8.Domain\\Pulse8.Domain.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\DELL\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

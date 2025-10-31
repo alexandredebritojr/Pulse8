@@ -1,0 +1,68 @@
+2025-10-18 16:23:29.677 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:23:30.432 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 16:23:30.870 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:23:30.935 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:23:31.063 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:23:31.086 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:23:31.100 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:23:31.113 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:23:31.132 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:23:39.457 -03:00 [INF] Recebida requisição de login para string@gmail.com
+2025-10-18 16:23:39.465 -03:00 [INF] Tentativa de login para string@gmail.com
+2025-10-18 16:23:39.489 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 16:23:39.591 -03:00 [WRN] Senha incorreta para string@gmail.com
+2025-10-18 16:23:39.595 -03:00 [WRN] Login falhou para string@gmail.com: Credenciais inválidas
+2025-10-18 16:23:43.639 -03:00 [INF] Recebida requisição de login para string@gmail.com
+2025-10-18 16:23:43.645 -03:00 [INF] Tentativa de login para string@gmail.com
+2025-10-18 16:23:43.827 -03:00 [INF] Login bem-sucedido para string@gmail.com
+2025-10-18 16:23:43.831 -03:00 [INF] Login realizado com sucesso para string@gmail.com
+2025-10-18 16:23:44.235 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:23:44.240 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:23:44.244 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:23:44.253 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:29:29.694 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:29:30.043 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 16:29:30.256 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:29:30.306 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:29:30.417 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:29:30.435 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:29:30.449 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:29:30.458 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:29:30.467 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:32:44.816 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:32:44.828 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:32:44.836 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:32:44.852 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:32:44.859 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:32:44.868 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:32:44.874 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:32:44.883 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:22.260 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:22.297 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:22.305 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:22.314 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:24.612 -03:00 [INF] Recebida requisição de login para string@gmail.com
+2025-10-18 16:39:24.627 -03:00 [INF] Tentativa de login para string@gmail.com
+2025-10-18 16:39:24.665 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-18 16:39:25.036 -03:00 [INF] Login bem-sucedido para string@gmail.com
+2025-10-18 16:39:25.041 -03:00 [INF] Login realizado com sucesso para string@gmail.com
+2025-10-18 16:39:27.907 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:27.916 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:27.924 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:27.932 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:42.339 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:42.354 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:42.369 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:42.382 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:42.392 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:42.406 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:39:42.416 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:39:42.427 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:41:23.938 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:41:23.993 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:41:24.016 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:41:24.033 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:41:24.046 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:41:24.093 -03:00 [INF] Usuário encontrado: string@gmail.com
+2025-10-18 16:41:24.252 -03:00 [INF] Buscando dados do usuário "545099a7-d965-4b12-8b5c-5212d90f8e1b"
+2025-10-18 16:41:24.296 -03:00 [INF] Usuário encontrado: string@gmail.com

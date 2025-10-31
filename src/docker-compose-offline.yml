@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    # Tentar usar imagem local ou criar uma imagem customizada
+    image: postgres:15-alpine
+    container_name: pulse8-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: Pulse8Db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - pulse8-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d Pulse8Db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Configurações de rede otimizadas
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+      - 8.8.4.4
+    # Configurações de timeout aumentadas
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  pulse8-network:
+    driver: bridge
+
+
+
+
+
+
+
+

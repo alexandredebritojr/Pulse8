@@ -1,0 +1,14 @@
+2025-10-16 21:30:08.959 -03:00 [INF] Recebida requisição de login para string
+2025-10-16 21:30:09.073 -03:00 [INF] Tentativa de login para string
+2025-10-16 21:30:09.557 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-16 21:30:10.075 -03:00 [INF] Login bem-sucedido para string
+2025-10-16 21:30:10.081 -03:00 [INF] Login realizado com sucesso para string
+2025-10-16 21:37:01.481 -03:00 [INF] Recebida requisição de login para string
+2025-10-16 21:37:01.548 -03:00 [INF] Tentativa de login para string
+2025-10-16 21:37:01.884 -03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2025-10-16 21:37:02.455 -03:00 [INF] Login bem-sucedido para string
+2025-10-16 21:37:02.460 -03:00 [INF] Login realizado com sucesso para string
+2025-10-16 21:40:21.784 -03:00 [INF] Recebida requisição de login para string
+2025-10-16 21:40:21.790 -03:00 [INF] Tentativa de login para string
+2025-10-16 21:40:21.972 -03:00 [INF] Login bem-sucedido para string
+2025-10-16 21:40:21.976 -03:00 [INF] Login realizado com sucesso para string
