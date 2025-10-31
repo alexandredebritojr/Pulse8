@@ -1,9 +1,7 @@
-using Microsoft.EntityFrameworkCore;
-using Pulse8.Application.Common.Interfaces;
-using Pulse8.Infrastructure.Persistence;
-using Pulse8.Infrastructure.Services;
+using Microsoft.AspNetCore.HttpOverrides;
 using Pulse8.Application;
 using Pulse8.Infrastructure;
+using Pulse8.Infrastructure.Persistence;
 using Serilog;
 
 public class Program
@@ -97,18 +95,17 @@ public class Program
         var app = builder.Build();
 
         // Configure the HTTP request pipeline
-        if (app.Environment.IsDevelopment())
+        app.UseSwagger();
+        app.UseSwaggerUI(c =>
         {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
-
-        // Configurar HTTPS redirection apenas em produção
-        if (!app.Environment.IsDevelopment())
+            c.SwaggerEndpoint("/swagger/v1/swagger.json", "Pulse8 API v1");
+            c.RoutePrefix = "swagger"; // acessível em /swagger
+        });
+        app.UseHttpsRedirection();
+        app.UseForwardedHeaders(new ForwardedHeadersOptions
         {
-            app.UseHttpsRedirection();
-        }
-
+            ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+        });
         app.UseCors("AllowAll");
         app.UseAuthentication();
         app.UseAuthorization();
