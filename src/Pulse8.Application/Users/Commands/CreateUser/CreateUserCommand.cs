@@ -15,5 +15,6 @@ public record CreateUserCommand : IRequest<Result<Guid>>
     public string? ProfilePicture { get; init; }
     public Guid OrganizationId { get; init; }
     public int RoleId { get; init; }
+    public int Status { get; init; } = (int)UserOrganizationStatus.Active;
 }
 

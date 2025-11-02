@@ -24,11 +24,12 @@ public class DeletePromoterCommandHandler : IRequestHandler<DeletePromoterComman
         }
 
         var promoter = await _context.Promoters
-            .FirstOrDefaultAsync(ep => ep.Id == request.Id, cancellationToken);
+            .Include(ep => ep.Event)
+            .FirstOrDefaultAsync(ep => ep.Id == request.Id && ep.Event.OrganizationId == _currentUserService.OrganizationId, cancellationToken);
 
         if (promoter == null)
         {
-            return Result<Guid>.Failure("Promoter not found.");
+            return Result<Guid>.Failure("Promoter not found or does not belong to your organization.");
         }
 
         // Verificar se o promoter tem vendas registradas
@@ -37,8 +38,8 @@ public class DeletePromoterCommandHandler : IRequestHandler<DeletePromoterComman
             return Result<Guid>.Failure("Não é possível excluir um promoter que possui vendas registradas.");
         }
 
-        // Soft delete
-        promoter.Status = Domain.Entities.PromoterStatus.Inactive;
+        // Hard delete - Remover o registro do banco de dados
+        _context.Promoters.Remove(promoter);
 
         await _context.SaveChangesAsync(cancellationToken);
 

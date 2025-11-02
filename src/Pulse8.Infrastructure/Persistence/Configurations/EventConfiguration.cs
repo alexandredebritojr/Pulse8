@@ -34,8 +34,7 @@ public class EventConfiguration : IEntityTypeConfiguration<Event>
             .IsRequired()
             .HasMaxLength(2);
             
-        builder.Property(e => e.Capacity)
-            .IsRequired();
+        builder.Property(e => e.Capacity);
             
         builder.Property(e => e.StartDate)
             .IsRequired();

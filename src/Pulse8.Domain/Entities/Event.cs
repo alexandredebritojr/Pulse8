@@ -10,7 +10,7 @@ public class Event : SimpleEntity
     public string Address { get; set; } = string.Empty;
     public string City { get; set; } = string.Empty;
     public string State { get; set; } = string.Empty;
-    public int Capacity { get; set; }
+    public int? Capacity { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public EventStatus Status { get; set; } = EventStatus.Draft;

@@ -65,10 +65,24 @@ public class GetUsersQueryHandler : IRequestHandler<GetUsersQuery, Result<GetUse
         };
 
         // Apply pagination
-        var users = await query
+        var usersData = await query
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
-            .Select(u => new UserDto
+            .ToListAsync(cancellationToken);
+
+        // Map to DTOs, finding the correct UserOrganization based on OrganizationId filter
+        var users = usersData.Select(u =>
+        {
+            // If OrganizationId filter is specified, find that specific UserOrganization
+            // Otherwise, use the first one
+            var userOrg = request.OrganizationId.HasValue
+                ? u.UserOrganizations.FirstOrDefault(uo => uo.OrganizationId == request.OrganizationId.Value)
+                : u.UserOrganizations.FirstOrDefault();
+
+            // Fallback to first if not found
+            userOrg ??= u.UserOrganizations.FirstOrDefault();
+
+            return new UserDto
             {
                 Id = u.Id,
                 FirstName = u.FirstName,
@@ -76,15 +90,18 @@ public class GetUsersQueryHandler : IRequestHandler<GetUsersQuery, Result<GetUse
                 Email = u.Email,
                 Phone = u.Phone,
                 Document = u.Document,
-                Status = u.Status,
+                Status = u.Status.ToString(), // Convert enum to string
                 LastLoginAt = u.LastLoginAt,
                 ProfilePicture = u.ProfilePicture,
-                OrganizationId = u.UserOrganizations.FirstOrDefault()!.OrganizationId,
-                OrganizationName = u.UserOrganizations.FirstOrDefault()!.Organization.Name,
-                RoleId = (int)u.UserOrganizations.FirstOrDefault()!.Type, // Convert Type to int
-                RoleName = u.UserOrganizations.FirstOrDefault()!.Type.ToString()
-            })
-            .ToListAsync(cancellationToken);
+                OrganizationId = userOrg?.OrganizationId ?? Guid.Empty,
+                OrganizationName = userOrg?.Organization?.Name ?? string.Empty,
+                RoleId = userOrg != null ? (int)userOrg.Type : 0, // Type do UserOrganization
+                RoleName = userOrg?.Type.ToString() ?? string.Empty,
+                UserOrganizationStatus = userOrg != null ? (int)userOrg.Status : 0, // Status do UserOrganization
+                CreatedAt = DateTime.UtcNow.ToString("O"), // ISO 8601 format
+                UpdatedAt = null
+            };
+        }).ToList();
 
         var totalPages = (int)Math.Ceiling((double)totalCount / request.PageSize);
 

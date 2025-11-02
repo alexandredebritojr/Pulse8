@@ -19,7 +19,8 @@ public class CreateEventCommandValidator : AbstractValidator<CreateEventCommand>
             .MaximumLength(200).WithMessage("Event location cannot exceed 200 characters.");
 
         RuleFor(x => x.Capacity)
-            .GreaterThan(0).WithMessage("Event capacity must be greater than 0.");
+            .GreaterThan(0).WithMessage("Event capacity must be greater than 0.")
+            .When(x => x.Capacity.HasValue);
 
         RuleFor(x => x.StartDate)
             .NotEmpty().WithMessage("Event start date is required.");

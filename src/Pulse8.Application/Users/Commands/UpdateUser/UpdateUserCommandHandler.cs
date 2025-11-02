@@ -59,14 +59,35 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Resul
         user.Phone = request.Phone;
         user.Document = request.Document;
         user.ProfilePicture = request.ProfilePicture;
-        user.Status = request.Status;
+        
+        // Atualizar Status apenas se fornecido
+        if (request.Status.HasValue)
+        {
+            user.Status = request.Status.Value;
+        }
 
         // Atualizar associação com organização
-        var userOrganization = user.UserOrganizations.FirstOrDefault();
+        var userOrganization = await _context.UserOrganizations
+            .FirstOrDefaultAsync(uo => uo.UserId == request.Id && 
+                                     uo.OrganizationId == request.OrganizationId, cancellationToken);
+        
         if (userOrganization != null)
         {
             userOrganization.OrganizationId = request.OrganizationId;
             userOrganization.Type = (UserOrganizationType)request.RoleId; // Convert int to enum
+            userOrganization.Status = (UserOrganizationStatus)request.StatusUserOrganization; // Convert int to enum
+        }
+        else
+        {
+            // Se não existe, criar nova associação
+            var newUserOrganization = new UserOrganization
+            {
+                UserId = user.Id,
+                OrganizationId = request.OrganizationId,
+                Type = (UserOrganizationType)request.RoleId,
+                Status = (UserOrganizationStatus)request.StatusUserOrganization,
+            };
+            _context.UserOrganizations.Add(newUserOrganization);
         }
 
         await _context.SaveChangesAsync(cancellationToken);

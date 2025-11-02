@@ -13,7 +13,7 @@ public record UpdateEventCommand : IRequest<Result<Guid>>
     public string Address { get; init; } = string.Empty;
     public string City { get; init; } = string.Empty;
     public string State { get; init; } = string.Empty;
-    public int Capacity { get; init; }
+    public int? Capacity { get; init; }
     public DateTime StartDate { get; init; }
     public DateTime EndDate { get; init; }
     public string? Status { get; init; }

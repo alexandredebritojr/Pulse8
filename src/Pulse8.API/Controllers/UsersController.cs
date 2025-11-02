@@ -4,6 +4,7 @@ using Pulse8.Application.Users.Commands.CreateUser;
 using Pulse8.Application.Users.Commands.UpdateUser;
 using Pulse8.Application.Users.Commands.DeleteUser;
 using Pulse8.Application.Users.Queries.GetUsers;
+using Pulse8.Application.Users.Queries.GetUserById;
 
 namespace Pulse8.API.Controllers;
 
@@ -29,6 +30,23 @@ public class UsersController : ControllerBase
         if (result.IsFailure)
         {
             return BadRequest(result.Error);
+        }
+
+        return Ok(result.Value);
+    }
+
+    /// <summary>
+    /// Obtém um usuário por ID
+    /// </summary>
+    [HttpGet("{id}")]
+    public async Task<ActionResult<UserDto>> GetUserById(Guid id)
+    {
+        var query = new GetUserByIdQuery { Id = id };
+        var result = await _mediator.Send(query);
+        
+        if (result.IsFailure)
+        {
+            return NotFound(result.Error);
         }
 
         return Ok(result.Value);

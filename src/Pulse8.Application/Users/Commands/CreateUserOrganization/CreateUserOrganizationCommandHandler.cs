@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using Pulse8.Application.Common.Interfaces;
 using Pulse8.Application.Common.Models;
 using Pulse8.Domain.Entities;
-using Pulse8.Domain.Entities;
 
 namespace Pulse8.Application.Users.Commands.CreateUserOrganization;
 

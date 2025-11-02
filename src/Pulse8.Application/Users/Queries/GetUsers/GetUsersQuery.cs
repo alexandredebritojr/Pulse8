@@ -33,14 +33,15 @@ public record UserDto
     public string Email { get; init; } = string.Empty;
     public string Phone { get; init; } = string.Empty;
     public string Document { get; init; } = string.Empty;
-    public UserStatus Status { get; init; }
+    public string Status { get; init; } = string.Empty;
     public DateTime? LastLoginAt { get; init; }
     public string? ProfilePicture { get; init; }
     public Guid OrganizationId { get; init; }
     public string OrganizationName { get; init; } = string.Empty;
     public int RoleId { get; init; }
     public string RoleName { get; init; } = string.Empty;
-    public DateTime CreatedAt { get; init; }
-    public DateTime? UpdatedAt { get; init; }
+    public int UserOrganizationStatus { get; init; } // Status do UserOrganization
+    public string CreatedAt { get; init; } = string.Empty;
+    public string? UpdatedAt { get; init; }
 }
 
