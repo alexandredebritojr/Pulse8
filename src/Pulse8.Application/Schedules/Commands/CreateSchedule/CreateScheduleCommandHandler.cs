@@ -35,10 +35,9 @@ public class CreateScheduleCommandHandler : IRequestHandler<CreateScheduleComman
             return Result<Guid>.Failure("Event not found.");
         }
 
-        // Verificar se há conflito de horário
+        // Verificar se há conflito de horário no mesmo evento
         var conflictingSchedule = await _context.Schedules
-            .Include(s => s.Event)
-            .Where(s => s.Event.OrganizationId == _currentUserService.OrganizationId.Value &&
+            .Where(s => s.EventId == request.EventId &&
                        ((request.StartTime >= s.StartTime && request.StartTime < s.EndTime) ||
                         (request.EndTime > s.StartTime && request.EndTime <= s.EndTime) ||
                         (request.StartTime <= s.StartTime && request.EndTime >= s.EndTime)))
@@ -46,7 +45,7 @@ public class CreateScheduleCommandHandler : IRequestHandler<CreateScheduleComman
 
         if (conflictingSchedule != null)
         {
-            return Result<Guid>.Failure("There is a schedule conflict with an existing schedule.");
+            return Result<Guid>.Failure("Já existe um cronograma com conflito de horário para este evento.");
         }
 
         var schedule = new Schedule

@@ -15,5 +15,6 @@ public record CreateExpenseCommand : IRequest<Result<Guid>>
     public string? Notes { get; init; }
     public Guid? SupplierId { get; init; }
     public ExpenseType Type { get; init; }
+    public ExpenseStatus Status { get; init; } = ExpenseStatus.Pending;
 }
 

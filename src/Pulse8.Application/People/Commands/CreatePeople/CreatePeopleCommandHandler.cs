@@ -63,7 +63,9 @@ public class CreatePeopleCommandHandler : IRequestHandler<CreatePeopleCommand, R
             BirthDate = request.BirthDate,
             ProfilePicture = request.ProfilePicture,
             Role = request.Role,
-            Status = Enum.Parse<PersonStatus>(request.Status, true),
+            Status = string.IsNullOrWhiteSpace(request.Status) || !Enum.TryParse<PersonStatus>(request.Status, true, out var parsedStatus) 
+                ? PersonStatus.Active 
+                : parsedStatus,
             OrganizationId = _currentUserService.OrganizationId.Value,
             EventId = request.EventId
         };
