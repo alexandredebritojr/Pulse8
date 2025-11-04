@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Pulse8.Application.Events.Commands.CreateEvent;
 using Pulse8.Application.Events.Commands.UpdateEvent;
@@ -10,6 +11,7 @@ namespace Pulse8.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class EventsController : ControllerBase
 {
     private readonly IMediator _mediator;

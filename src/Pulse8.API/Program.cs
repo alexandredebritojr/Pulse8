@@ -72,7 +72,10 @@ public class Program
                     ValidIssuer = builder.Configuration["Jwt:Issuer"],
                     ValidAudience = builder.Configuration["Jwt:Audience"],
                     IssuerSigningKey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(
-                        System.Text.Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+                        System.Text.Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
+                    // Mapear claims para garantir que NameIdentifier e sub sejam encontrados
+                    NameClaimType = System.Security.Claims.ClaimTypes.NameIdentifier,
+                    RoleClaimType = System.Security.Claims.ClaimTypes.Role
                 };
             });
 

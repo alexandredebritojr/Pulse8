@@ -26,8 +26,40 @@ public class GetEventsQueryHandler : IRequestHandler<GetEventsQuery, Result<GetE
             return Result<GetEventsResponse>.Failure("User not authenticated or organization not found.");
         }
 
+        // Tentar verificar se o usuário é um Promoter (apenas se conseguirmos obter o UserId)
+        var userIdString = _currentUserService.UserId;
+        var isPromoter = false;
+        Guid? userId = null;
+        
+        if (!string.IsNullOrEmpty(userIdString) && Guid.TryParse(userIdString, out var parsedUserId))
+        {
+            userId = parsedUserId;
+            Console.WriteLine($"✅ GetEventsQueryHandler: UserId parsed successfully: {userId}");
+            
+            var userOrganization = await _context.UserOrganizations
+                .FirstOrDefaultAsync(uo => uo.UserId == userId.Value && 
+                                          uo.OrganizationId == _currentUserService.OrganizationId.Value && 
+                                          uo.Status == UserOrganizationStatus.Active, 
+                                   cancellationToken);
+
+            isPromoter = userOrganization != null && userOrganization.Type == UserOrganizationType.Promoter;
+            
+            Console.WriteLine($"🔍 GetEventsQueryHandler: IsPromoter: {isPromoter}");
+        }
+        else
+        {
+            Console.WriteLine($"⚠️ GetEventsQueryHandler: Não foi possível obter UserId. UserId: '{userIdString}'. Continuando sem filtro de Promoter.");
+        }
+
         var query = _context.Events
             .Where(e => e.OrganizationId == _currentUserService.OrganizationId.Value);
+
+        // Se o usuário é Promoter, filtrar apenas eventos onde ele está associado como promoter
+        if (isPromoter && userId.HasValue)
+        {
+            query = query.Where(e => _context.Promoters
+                .Any(p => p.EventId == e.Id && p.UserId == userId.Value));
+        }
 
         // Apply filters
         if (!string.IsNullOrEmpty(request.SearchTerm))

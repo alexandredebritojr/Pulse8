@@ -45,7 +45,9 @@ public class GetMeQueryHandler : IRequestHandler<GetMeQuery, Result<UserResponse
                 Email = user.Email,
                 Status = user.Status.ToString().ToLower(),
                 OrganizationId = userOrganization?.OrganizationId,
-                LastLogin = user.LastLoginAt
+                LastLogin = user.LastLoginAt,
+                UserOrganizationType = userOrganization != null ? (int)userOrganization.Type : null,
+                UserOrganizationTypeName = userOrganization?.Type.ToString()
             };
 
             _logger.LogInformation("Usuário encontrado: {Email}", user.Email);

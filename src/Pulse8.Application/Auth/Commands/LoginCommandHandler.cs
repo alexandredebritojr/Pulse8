@@ -40,6 +40,23 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginRes
                 _logger.LogWarning("Usuário não encontrado: {Email}", request.Email);
                 return Result<LoginResponse>.Failure("Credenciais inválidas");
             }
+            
+            _logger.LogInformation("Usuário encontrado: {UserId}, UserOrganizations count: {Count}", 
+                user.Id, user.UserOrganizations?.Count() ?? 0);
+            
+            // Log de todas as UserOrganizations para debug
+            if (user.UserOrganizations != null && user.UserOrganizations.Any())
+            {
+                foreach (var uo in user.UserOrganizations)
+                {
+                    _logger.LogInformation("UserOrganization - Id: {Id}, UserId: {UserId}, OrganizationId: {OrgId}, Type: {Type}, Status: {Status}", 
+                        uo.Id, uo.UserId, uo.OrganizationId, uo.Type, uo.Status);
+                }
+            }
+            else
+            {
+                _logger.LogWarning("Usuário {UserId} não possui UserOrganizations", user.Id);
+            }
 
             // Verificar se o usuário está ativo
             if (user.Status != UserStatus.Active)
@@ -63,6 +80,29 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginRes
             // Buscar a primeira organização ativa do usuário
             var userOrganization = user.UserOrganizations?.FirstOrDefault(uo => uo.Status == UserOrganizationStatus.Active);
             
+            // Se não encontrou uma ativa, buscar qualquer uma (pode ser que o status esteja diferente)
+            if (userOrganization == null && user.UserOrganizations != null && user.UserOrganizations.Any())
+            {
+                _logger.LogWarning("No active UserOrganization found, trying to get first available for user {Email}", request.Email);
+                userOrganization = user.UserOrganizations.FirstOrDefault();
+                if (userOrganization != null)
+                {
+                    _logger.LogInformation("Using first available UserOrganization - Type: {Type}, Status: {Status}, OrganizationId: {OrgId}", 
+                        userOrganization.Type, userOrganization.Status, userOrganization.OrganizationId);
+                }
+            }
+            
+            _logger.LogInformation("UserOrganizations count: {Count}", user.UserOrganizations?.Count() ?? 0);
+            if (userOrganization != null)
+            {
+                _logger.LogInformation("UserOrganization found - Type: {Type}, OrganizationId: {OrgId}, Status: {Status}", 
+                    userOrganization.Type, userOrganization.OrganizationId, userOrganization.Status);
+            }
+            else
+            {
+                _logger.LogWarning("No UserOrganization found for user {Email} (UserId: {UserId})", request.Email, user.Id);
+            }
+            
             var userResponse = new UserResponse
             {
                 Id = user.Id,
@@ -71,8 +111,13 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginRes
                 Email = user.Email,
                 Status = user.Status.ToString().ToLower(),
                 OrganizationId = userOrganization?.OrganizationId,
-                LastLogin = user.LastLoginAt
+                LastLogin = user.LastLoginAt,
+                UserOrganizationType = userOrganization != null ? (int)userOrganization.Type : null,
+                UserOrganizationTypeName = userOrganization?.Type.ToString()
             };
+            
+            _logger.LogInformation("UserResponse created - OrganizationId: {OrgId}, UserOrganizationType: {Type}, UserOrganizationTypeName: {TypeName}", 
+                userResponse.OrganizationId, userResponse.UserOrganizationType, userResponse.UserOrganizationTypeName);
 
             // Gerar token JWT
             var token = _jwtTokenGenerator.GenerateToken(userResponse);
