@@ -44,12 +44,37 @@ public class GetSchedulesQueryHandler : IRequestHandler<GetSchedulesQuery, Resul
 
         if (request.StartDate.HasValue)
         {
-            query = query.Where(s => s.StartTime >= request.StartDate.Value);
+            // Converter para UTC para compatibilidade com PostgreSQL
+            // Quando a data vem do frontend como string (ex: "2024-01-15"), 
+            // o model binding cria um DateTime com Kind=Unspecified.
+            // Assumimos que é início do dia (00:00:00) em UTC.
+            var startDate = request.StartDate.Value;
+            if (startDate.Kind == DateTimeKind.Unspecified)
+            {
+                // Garantir que seja início do dia (00:00:00) e especificar como UTC
+                startDate = new DateTime(startDate.Year, startDate.Month, startDate.Day, 0, 0, 0, DateTimeKind.Utc);
+            }
+            else
+            {
+                startDate = startDate.ToUniversalTime();
+            }
+            query = query.Where(s => s.StartTime >= startDate);
         }
 
         if (request.EndDate.HasValue)
         {
-            query = query.Where(s => s.EndTime <= request.EndDate.Value);
+            // Converter para UTC para compatibilidade com PostgreSQL
+            var endDate = request.EndDate.Value;
+            if (endDate.Kind == DateTimeKind.Unspecified)
+            {
+                // Para EndDate, usar fim do dia (23:59:59) em UTC
+                endDate = new DateTime(endDate.Year, endDate.Month, endDate.Day, 23, 59, 59, 999, DateTimeKind.Utc);
+            }
+            else
+            {
+                endDate = endDate.ToUniversalTime();
+            }
+            query = query.Where(s => s.EndTime <= endDate);
         }
 
         if (!string.IsNullOrEmpty(request.Location))

@@ -9,3 +9,4 @@ public class GetUserByIdQuery : IRequest<Result<UserDto>>
     public Guid Id { get; set; }
 }
 
+
