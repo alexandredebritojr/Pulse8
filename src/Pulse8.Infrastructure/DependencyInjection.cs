@@ -30,7 +30,12 @@ public static class DependencyInjection
         services.AddScoped<IDateTime, DateTimeService>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
-        services.AddScoped<IEmailService, EmailService>();
+        
+        // Email Service - Usa wrapper para escolher entre SendGrid (recomendado) e SMTP
+        // Por padrão usa SendGrid, mas pode ser configurado via Email__Provider=SMTP
+        // SendGrid é recomendado porque o Render bloqueia conexões SMTP de saída
+        services.AddScoped<IEmailService, EmailServiceWrapper>();
+        
         services.AddScoped<IUserRepository, UserRepositoryAdapter>();
         services.AddScoped<IOrganizationRepository, OrganizationRepositoryAdapter>();
         services.AddScoped<IEventInviteRepository, EventInviteRepository>();
