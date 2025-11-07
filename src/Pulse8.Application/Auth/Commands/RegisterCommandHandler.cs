@@ -47,6 +47,24 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
                 return Result<RegisterResponse>.Failure("Email do usuário já está em uso");
             }
 
+            // Verificar se o CPF/CNPJ do usuário já existe (se fornecido)
+            if (!string.IsNullOrWhiteSpace(request.Document))
+            {
+                var normalizedDocument = NormalizeDocument(request.Document);
+                var usersWithDocuments = await _context.Users
+                    .Where(u => !string.IsNullOrEmpty(u.Document))
+                    .ToListAsync(cancellationToken);
+
+                var existingUserByDocument = usersWithDocuments
+                    .FirstOrDefault(u => NormalizeDocument(u.Document) == normalizedDocument);
+
+                if (existingUserByDocument != null)
+                {
+                    _logger.LogWarning("CPF/CNPJ já existe: {Document}", request.Document);
+                    return Result<RegisterResponse>.Failure("CPF/CNPJ já está em uso por outro usuário");
+                }
+            }
+
             // Verificar se é cadastro de promoter (via invite ou direto)
             var isPromoterRegistration = !string.IsNullOrEmpty(request.UserType) && 
                                         request.UserType.ToLower() == "promoter";
@@ -55,13 +73,14 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
             if (!isPromoterRegistration)
             {
                 // Verificar se já existe uma organização com o mesmo CNPJ
-                var existingOrg = await _context.Organizations
+                var existingOrgByCnpj = await _context.Organizations
                     .FirstOrDefaultAsync(o => o.Cnpj == request.OrganizationCnpj, cancellationToken);
-                if (existingOrg != null)
+                if (existingOrgByCnpj != null)
                 {
                     _logger.LogWarning("CNPJ já existe: {Cnpj}", request.OrganizationCnpj);
                     return Result<RegisterResponse>.Failure("CNPJ já está em uso");
                 }
+                // Nota: Email da organização pode ser duplicado, apenas CNPJ é único
             }
 
             // Criar usuário primeiro (Etapa 1)
@@ -213,5 +232,20 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
             _logger.LogError(ex, "Erro ao registrar usuário {UserEmail}", request.UserEmail);
             return Result<RegisterResponse>.Failure("Erro interno do servidor");
         }
+    }
+
+    private static string NormalizeDocument(string? document)
+    {
+        if (string.IsNullOrWhiteSpace(document))
+        {
+            return string.Empty;
+        }
+
+        // Remover pontos, traços, espaços e barras para comparação
+        return document.Replace(".", "")
+                      .Replace("-", "")
+                      .Replace("/", "")
+                      .Replace(" ", "")
+                      .Trim();
     }
 }

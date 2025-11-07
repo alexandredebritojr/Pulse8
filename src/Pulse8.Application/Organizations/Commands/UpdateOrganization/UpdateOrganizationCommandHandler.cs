@@ -32,14 +32,16 @@ public class UpdateOrganizationCommandHandler : IRequestHandler<UpdateOrganizati
         }
 
         // Verificar se já existe outra organização com o mesmo CNPJ
-        var existingOrganization = await _context.Organizations
+        var existingOrganizationByCnpj = await _context.Organizations
             .FirstOrDefaultAsync(o => o.Cnpj == request.Cnpj && 
                                     o.Id != request.Id, cancellationToken);
 
-        if (existingOrganization != null)
+        if (existingOrganizationByCnpj != null)
         {
             return Result<Guid>.Failure("Já existe uma organização com este CNPJ.");
         }
+
+        // Nota: Email da organização pode ser duplicado, apenas CNPJ é único
 
         organization.Name = request.Name;
         organization.Cnpj = request.Cnpj;

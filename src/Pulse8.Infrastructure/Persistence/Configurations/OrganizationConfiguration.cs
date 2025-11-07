@@ -88,7 +88,7 @@ public class OrganizationConfiguration : IEntityTypeConfiguration<Organization>
 
         // Indexes
         builder.HasIndex(o => o.Cnpj).IsUnique();
-        builder.HasIndex(o => o.Email);
+        builder.HasIndex(o => o.Email); // Índice não único - permite emails duplicados
         builder.HasIndex(o => o.IsActive);
     }
 }

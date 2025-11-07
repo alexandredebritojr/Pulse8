@@ -51,7 +51,10 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             
         // Configurar índices
         builder.HasIndex(e => e.Email).IsUnique();
-        builder.HasIndex(e => e.Document);
+        // Índice único para Document (CPF/CNPJ) - permite múltiplos valores vazios, mas garante unicidade para valores não vazios
+        builder.HasIndex(e => e.Document)
+            .HasFilter("\"Document\" IS NOT NULL AND \"Document\" != ''")
+            .IsUnique();
         
         // Índice composto para busca OAuth
         builder.HasIndex(e => new { e.OAuthProvider, e.OAuthId })

@@ -20,13 +20,15 @@ public class CreateOrganizationCommandHandler : IRequestHandler<CreateOrganizati
     public async Task<Result<Guid>> Handle(CreateOrganizationCommand request, CancellationToken cancellationToken)
     {
         // Verificar se já existe uma organização com o mesmo CNPJ
-        var existingOrganization = await _context.Organizations
+        var existingOrganizationByCnpj = await _context.Organizations
             .FirstOrDefaultAsync(o => o.Cnpj == request.Cnpj, cancellationToken);
 
-        if (existingOrganization != null)
+        if (existingOrganizationByCnpj != null)
         {
             return Result<Guid>.Failure("Já existe uma organização com este CNPJ.");
         }
+
+        // Nota: Email da organização pode ser duplicado, apenas CNPJ é único
 
         var organization = new Organization
         {
