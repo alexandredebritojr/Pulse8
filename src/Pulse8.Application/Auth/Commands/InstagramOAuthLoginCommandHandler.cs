@@ -70,26 +70,27 @@ public class InstagramOAuthLoginCommandHandler : IRequestHandler<InstagramOAuthL
 
                 // Buscar usuário existente por OAuth
                 var user = await _userRepository.GetByOAuthAsync("Instagram", oauthId, cancellationToken);
-
-                // Se não encontrou, criar novo usuário
+                
+                // Se não encontrou por OAuth, buscar por email (caso tenha sido cadastrado manualmente)
                 if (user == null)
                 {
-                    user = new User
+                    user = await _userRepository.GetByEmailAsync(email, cancellationToken);
+                    
+                    // Se encontrou por email e não tem OAuth configurado, adicionar OAuth
+                    if (user != null && string.IsNullOrEmpty(user.OAuthProvider))
                     {
-                        Id = Guid.NewGuid(),
-                        FirstName = username,
-                        LastName = string.Empty,
-                        Email = email,
-                        PasswordHash = string.Empty, // Sem senha para OAuth
-                        OAuthProvider = "Instagram",
-                        OAuthId = oauthId,
-                        OAuthEmail = email,
-                        Status = UserStatus.Active,
-                        LastLoginAt = DateTime.UtcNow
-                    };
+                        user.OAuthProvider = "Instagram";
+                        user.OAuthId = oauthId;
+                        user.OAuthEmail = email;
+                        await _userRepository.UpdateAsync(user, cancellationToken);
+                    }
+                }
 
-                    await _userRepository.AddAsync(user, cancellationToken);
-                    _logger.LogInformation("Usuário OAuth do Instagram criado: {UserId}", user.Id);
+                // Se ainda não encontrou, retornar erro informando que o usuário precisa se cadastrar
+                if (user == null)
+                {
+                    _logger.LogWarning("Usuário não encontrado para OAuth do Instagram: {OAuthId}", oauthId);
+                    return Result<LoginResponse>.Failure("USER_NOT_FOUND:Usuário não encontrado. Por favor, faça o cadastro primeiro.");
                 }
                 else
                 {

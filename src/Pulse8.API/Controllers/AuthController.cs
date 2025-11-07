@@ -299,4 +299,73 @@ public class AuthController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// Valida dados OAuth do Instagram (sem fazer login)
+    /// Usado para verificar se o usuário existe e obter dados para preencher o cadastro
+    /// </summary>
+    [HttpPost("oauth/instagram/validate")]
+    public async Task<ActionResult<object>> ValidateInstagramOAuth([FromBody] ValidateInstagramOAuthCommand command)
+    {
+        try
+        {
+            _logger.LogInformation("Recebida requisição de validação OAuth do Instagram");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("ModelState inválido para validação OAuth do Instagram");
+                return BadRequest(ModelState);
+            }
+
+            var result = await _mediator.Send(command);
+            
+            if (result.IsFailure)
+            {
+                _logger.LogWarning("Validação OAuth do Instagram falhou: {Error}", result.Error);
+                return BadRequest(new { message = result.Error });
+            }
+
+            _logger.LogInformation("Validação OAuth do Instagram realizada com sucesso");
+            return Ok(result.Value);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erro ao processar validação OAuth do Instagram");
+            return StatusCode(500, new { message = "Erro interno do servidor" });
+        }
+    }
+
+    /// <summary>
+    /// Troca código de autorização do Instagram por access token
+    /// </summary>
+    [HttpPost("oauth/instagram/exchange")]
+    public async Task<ActionResult<InstagramTokenResponse>> ExchangeInstagramCode([FromBody] ExchangeInstagramCodeCommand command)
+    {
+        try
+        {
+            _logger.LogInformation("Recebida requisição para trocar código do Instagram por token");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("ModelState inválido para troca de código do Instagram");
+                return BadRequest(ModelState);
+            }
+
+            var result = await _mediator.Send(command);
+            
+            if (result.IsFailure)
+            {
+                _logger.LogWarning("Troca de código do Instagram falhou: {Error}", result.Error);
+                return BadRequest(new { message = result.Error });
+            }
+
+            _logger.LogInformation("Troca de código do Instagram realizada com sucesso");
+            return Ok(result.Value);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erro ao processar troca de código do Instagram");
+            return StatusCode(500, new { message = "Erro interno do servidor" });
+        }
+    }
+
 }
