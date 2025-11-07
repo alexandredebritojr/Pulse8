@@ -37,6 +37,7 @@ public class Event : SimpleEntity
     public virtual ICollection<MarketingCampaign> MarketingCampaigns { get; set; } = new List<MarketingCampaign>();
     public virtual ICollection<MarketingAsset> MarketingAssets { get; set; } = new List<MarketingAsset>();
     public virtual ICollection<Person> People { get; set; } = new List<Person>();
+    public virtual ICollection<EventInvite> EventInvites { get; set; } = new List<EventInvite>();
 }
 
 public enum EventStatus

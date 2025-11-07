@@ -35,6 +35,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<Budget> Budgets => Set<Budget>();
     public DbSet<Expense> Expenses => Set<Expense>();
     public DbSet<Revenue> Revenues => Set<Revenue>();
+    public DbSet<EventInvite> EventInvites => Set<EventInvite>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

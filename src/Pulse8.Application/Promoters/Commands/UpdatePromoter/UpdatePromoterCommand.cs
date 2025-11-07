@@ -10,6 +10,7 @@ public record UpdatePromoterCommand : IRequest<Result<Guid>>
     public string? PromoterCode { get; init; }
     public string? UTMCode { get; init; }
     public decimal CommissionRate { get; init; }
+    public decimal? TotalSales { get; init; }
     public PromoterStatus Status { get; init; } = PromoterStatus.Active;
     public Guid? CampaignId { get; init; }
 }

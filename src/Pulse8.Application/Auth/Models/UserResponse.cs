@@ -13,4 +13,5 @@ public class UserResponse
     public DateTime? LastLogin { get; set; }
     public int? UserOrganizationType { get; set; } // 0=Admin, 1=Manager, 2=Employee, 3=Promoter
     public string? UserOrganizationTypeName { get; set; }
+    public string? ProfilePicture { get; set; }
 }

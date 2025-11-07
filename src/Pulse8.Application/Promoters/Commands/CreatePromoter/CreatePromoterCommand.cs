@@ -10,6 +10,7 @@ public record CreatePromoterCommand : IRequest<Result<Guid>>
     public string? PromoterCode { get; init; }
     public string? UTMCode { get; init; }
     public decimal CommissionRate { get; init; }
+    public decimal? TotalSales { get; init; }
     public Guid? MarketingCampaignId { get; init; }
 }
 

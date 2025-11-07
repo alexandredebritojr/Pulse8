@@ -9,6 +9,7 @@ public interface IApplicationDbContext
     DbSet<User> Users { get; }
     DbSet<UserOrganization> UserOrganizations { get; }
     DbSet<Event> Events { get; }
+    DbSet<EventInvite> EventInvites { get; }
     DbSet<MarketingCampaign> MarketingCampaigns { get; }
     DbSet<Promoter> Promoters { get; }
     DbSet<Person> People { get; }

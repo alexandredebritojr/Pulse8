@@ -47,6 +47,10 @@ public class UpdatePromoterCommandHandler : IRequestHandler<UpdatePromoterComman
         promoter.PromoterCode = request.PromoterCode;
         promoter.UTMCode = request.UTMCode;
         promoter.CommissionRate = request.CommissionRate;
+        if (request.TotalSales.HasValue)
+        {
+            promoter.TotalSales = request.TotalSales.Value;
+        }
         promoter.Status = request.Status;
         promoter.MarketingCampaignId = request.CampaignId;
 

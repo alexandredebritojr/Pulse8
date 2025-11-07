@@ -72,16 +72,16 @@ public class AuthController : ControllerBase
             
             if (result.IsFailure)
             {
-                _logger.LogWarning("Registro falhou para {Email}: {Error}", command.Email, result.Error);
+                _logger.LogWarning("Registro falhou para {UserEmail}: {Error}", command.UserEmail, result.Error);
                 return BadRequest(new { message = result.Error });
             }
 
-            _logger.LogInformation("Usuário registrado com sucesso: {Email}", command.Email);
+            _logger.LogInformation("Usuário registrado com sucesso: {UserEmail}", command.UserEmail);
             return Ok(result.Value);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Erro ao processar registro para {Email}", command.Email);
+            _logger.LogError(ex, "Erro ao processar registro para {UserEmail}", command.UserEmail);
             return StatusCode(500, new { message = "Erro interno do servidor" });
         }
     }
@@ -115,6 +115,83 @@ public class AuthController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Erro ao obter dados do usuário");
+            return StatusCode(500, new { message = "Erro interno do servidor" });
+        }
+    }
+
+    /// <summary>
+    /// Solicita recuperação de senha
+    /// </summary>
+    [HttpPost("forgot-password")]
+    public async Task<ActionResult<ForgotPasswordResponse>> ForgotPassword([FromBody] ForgotPasswordCommand command)
+    {
+        try
+        {
+            _logger.LogInformation("Recebida solicitação de recuperação de senha para {Email}", command.Email);
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("ModelState inválido para {Email}", command.Email);
+                return BadRequest(ModelState);
+            }
+
+            var result = await _mediator.Send(command);
+            
+            if (result.IsFailure)
+            {
+                _logger.LogWarning("Recuperação de senha falhou para {Email}: {Error}", command.Email, result.Error);
+                return BadRequest(new { message = result.Error });
+            }
+
+            _logger.LogInformation("Recuperação de senha processada com sucesso para {Email}", command.Email);
+            return Ok(result.Value);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erro ao processar recuperação de senha para {Email}", command.Email);
+            return StatusCode(500, new { message = "Erro interno do servidor" });
+        }
+    }
+
+    /// <summary>
+    /// Altera a senha do usuário autenticado
+    /// </summary>
+    [HttpPost("change-password")]
+    [Authorize]
+    public async Task<ActionResult<ChangePasswordResponse>> ChangePassword([FromBody] ChangePasswordCommand command)
+    {
+        try
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null || !Guid.TryParse(userIdClaim.Value, out var userId))
+            {
+                return Unauthorized(new { message = "Token inválido" });
+            }
+
+            command.UserId = userId;
+
+            _logger.LogInformation("Recebida solicitação de alteração de senha para usuário {UserId}", userId);
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("ModelState inválido para alteração de senha do usuário {UserId}", userId);
+                return BadRequest(ModelState);
+            }
+
+            var result = await _mediator.Send(command);
+            
+            if (result.IsFailure)
+            {
+                _logger.LogWarning("Alteração de senha falhou para usuário {UserId}: {Error}", userId, result.Error);
+                return BadRequest(new { message = result.Error });
+            }
+
+            _logger.LogInformation("Senha alterada com sucesso para usuário {UserId}", userId);
+            return Ok(result.Value);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erro ao processar alteração de senha");
             return StatusCode(500, new { message = "Erro interno do servidor" });
         }
     }

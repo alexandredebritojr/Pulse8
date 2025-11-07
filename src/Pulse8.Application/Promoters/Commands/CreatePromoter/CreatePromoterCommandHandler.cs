@@ -81,7 +81,7 @@ public class CreatePromoterCommandHandler : IRequestHandler<CreatePromoterComman
             PromoterCode = request.PromoterCode,
             UTMCode = request.UTMCode,
             CommissionRate = request.CommissionRate,
-            TotalSales = 0,
+            TotalSales = request.TotalSales ?? 0,
             TotalCommission = 0,
             Status = PromoterStatus.Active,
             EventId = request.EventId,

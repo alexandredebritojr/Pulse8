@@ -4,6 +4,7 @@ using Pulse8.Application.Common.Interfaces;
 using Pulse8.Application.Auth.Models;
 using Pulse8.Domain.Entities;
 using Microsoft.Extensions.Logging;
+using Microsoft.EntityFrameworkCore;
 
 namespace Pulse8.Application.Auth.Commands;
 
@@ -36,44 +37,45 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
     {
         try
         {
-            _logger.LogInformation("Tentativa de registro para {Email}", request.Email);
+            _logger.LogInformation("Tentativa de registro para {UserEmail}", request.UserEmail);
 
-            // Verificar se o email já existe
-            var existingUser = await _userRepository.GetByEmailAsync(request.Email, cancellationToken);
+            // Verificar se o email do usuário já existe
+            var existingUser = await _userRepository.GetByEmailAsync(request.UserEmail, cancellationToken);
             if (existingUser != null)
             {
-                _logger.LogWarning("Email já existe: {Email}", request.Email);
-                return Result<RegisterResponse>.Failure("Email já está em uso");
+                _logger.LogWarning("Email do usuário já existe: {UserEmail}", request.UserEmail);
+                return Result<RegisterResponse>.Failure("Email do usuário já está em uso");
             }
 
-            // Criar organização primeiro
-            var organization = new Organization
+            // Verificar se é cadastro de promoter (via invite)
+            var isPromoterRegistration = request.OrganizationId.HasValue && 
+                                        !string.IsNullOrEmpty(request.UserType) && 
+                                        request.UserType.ToLower() == "promoter";
+
+            // Se não for promoter, validar CNPJ da organização
+            if (!isPromoterRegistration)
             {
-                Id = Guid.NewGuid(),
-                Name = request.OrganizationName,
-                Cnpj = request.Cnpj,
-                Email = request.Email,
-                Phone = "",
-                Address = "",
-                City = "",
-                State = "",
-                ZipCode = ""
-            };
+                // Verificar se já existe uma organização com o mesmo CNPJ
+                var existingOrg = await _context.Organizations
+                    .FirstOrDefaultAsync(o => o.Cnpj == request.OrganizationCnpj, cancellationToken);
+                if (existingOrg != null)
+                {
+                    _logger.LogWarning("CNPJ já existe: {Cnpj}", request.OrganizationCnpj);
+                    return Result<RegisterResponse>.Failure("CNPJ já está em uso");
+                }
+            }
 
-            // Salvar organização no banco primeiro
-            await _organizationRepository.AddAsync(organization, cancellationToken);
-            _logger.LogInformation("Organização criada: {OrganizationId}", organization.Id);
-
-            // Criar usuário
+            // Criar usuário primeiro (Etapa 1)
             var user = new User
             {
                 Id = Guid.NewGuid(),
                 FirstName = request.FirstName,
                 LastName = request.LastName,
-                Email = request.Email,
+                Email = request.UserEmail,
                 PasswordHash = _passwordHasher.HashPassword(request.Password),
-                Phone = "",
-                Document = "",
+                Phone = request.UserPhone ?? string.Empty,
+                Document = request.Document ?? string.Empty,
+                ProfilePicture = request.ProfilePicture,
                 Status = UserStatus.Active
             };
 
@@ -81,16 +83,61 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
             await _userRepository.AddAsync(user, cancellationToken);
             _logger.LogInformation("Usuário criado: {UserId}", user.Id);
 
+            Organization organization;
+            UserOrganizationType userOrgType;
+
+            if (isPromoterRegistration)
+            {
+                // Para promoter, usar organização existente do invite
+                organization = await _context.Organizations
+                    .FirstOrDefaultAsync(o => o.Id == request.OrganizationId!.Value, cancellationToken);
+                
+                if (organization == null)
+                {
+                    _logger.LogError("Organização não encontrada: {OrganizationId}", request.OrganizationId);
+                    return Result<RegisterResponse>.Failure("Organização do convite não encontrada");
+                }
+
+                userOrgType = UserOrganizationType.Promoter;
+                _logger.LogInformation("Usando organização existente: {OrganizationId}", organization.Id);
+            }
+            else
+            {
+                // Criar organização (Etapa 2)
+                organization = new Organization
+                {
+                    Id = Guid.NewGuid(),
+                    Name = request.OrganizationName,
+                    Cnpj = request.OrganizationCnpj,
+                    Email = request.OrganizationEmail,
+                    Phone = request.OrganizationPhone ?? string.Empty,
+                    Address = request.OrganizationAddress ?? string.Empty,
+                    City = request.OrganizationCity ?? string.Empty,
+                    State = request.OrganizationState ?? string.Empty,
+                    ZipCode = request.OrganizationZipCode ?? string.Empty
+                };
+
+                // Salvar organização no banco
+                await _organizationRepository.AddAsync(organization, cancellationToken);
+                _logger.LogInformation("Organização criada: {OrganizationId}", organization.Id);
+
+                userOrgType = UserOrganizationType.Admin;
+            }
+
             // Criar associação com organização
             var userOrganization = new UserOrganization
             {
+                Id = Guid.NewGuid(),
                 UserId = user.Id,
                 OrganizationId = organization.Id,
-                Type = UserOrganizationType.Admin,
+                Type = userOrgType,
                 Status = UserOrganizationStatus.Active,
             };
 
             await _context.UserOrganizations.AddAsync(userOrganization, cancellationToken);
+            _logger.LogInformation("UserOrganization criada: {UserOrganizationId}, Tipo: {Type}, Status: Active", 
+                userOrganization.Id, userOrgType);
+            
             await _context.SaveChangesAsync(cancellationToken);
 
             // Mapear para UserResponse
@@ -101,14 +148,17 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
                 LastName = user.LastName,
                 Email = user.Email,
                 Status = user.Status.ToString().ToLower(),
-                OrganizationId = organization.Id
+                OrganizationId = organization.Id,
+                ProfilePicture = user.ProfilePicture,
+                UserOrganizationType = (int)userOrgType,
+                UserOrganizationTypeName = userOrgType.ToString()
             };
 
             // Gerar token JWT
             var token = _jwtTokenGenerator.GenerateToken(userResponse);
             var expiresAt = DateTime.UtcNow.AddMinutes(60);
 
-            _logger.LogInformation("Usuário registrado com sucesso: {Email}", request.Email);
+            _logger.LogInformation("Usuário e organização registrados com sucesso: {UserEmail}", request.UserEmail);
 
             var response = new RegisterResponse
             {
@@ -121,7 +171,7 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Erro ao registrar usuário {Email}", request.Email);
+            _logger.LogError(ex, "Erro ao registrar usuário {UserEmail}", request.UserEmail);
             return Result<RegisterResponse>.Failure("Erro interno do servidor");
         }
     }

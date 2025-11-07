@@ -113,7 +113,8 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginRes
                 OrganizationId = userOrganization?.OrganizationId,
                 LastLogin = user.LastLoginAt,
                 UserOrganizationType = userOrganization != null ? (int)userOrganization.Type : null,
-                UserOrganizationTypeName = userOrganization?.Type.ToString()
+                UserOrganizationTypeName = userOrganization?.Type.ToString(),
+                ProfilePicture = user.ProfilePicture
             };
             
             _logger.LogInformation("UserResponse created - OrganizationId: {OrgId}, UserOrganizationType: {Type}, UserOrganizationTypeName: {TypeName}", 

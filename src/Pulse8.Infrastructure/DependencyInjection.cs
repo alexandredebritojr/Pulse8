@@ -17,7 +17,7 @@ public static class DependencyInjection
         string connectionString = configuration.GetConnectionString("DefaultConnection")
     ?? configuration["DATABASE_URL"];
 
-        connectionString += ";SSL Mode=Require;Trust Server Certificate=true;";
+        //connectionString += ";SSL Mode=Require;Trust Server Certificate=true;";
         // Database
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseNpgsql(connectionString));
@@ -30,8 +30,10 @@ public static class DependencyInjection
         services.AddScoped<IDateTime, DateTimeService>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+        services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<IUserRepository, UserRepositoryAdapter>();
         services.AddScoped<IOrganizationRepository, OrganizationRepositoryAdapter>();
+        services.AddScoped<IEventInviteRepository, EventInviteRepository>();
 
         // Repositories
         services.AddScoped<IRepository<Organization>, OrganizationRepository>();
