@@ -14,6 +14,11 @@ public class User : SimpleEntity
     public DateTime? LastLoginAt { get; set; }
     public string? ProfilePicture { get; set; }
     
+    // OAuth fields
+    public string? OAuthProvider { get; set; } // "Google", "Instagram", etc.
+    public string? OAuthId { get; set; } // ID do usuário no provedor OAuth
+    public string? OAuthEmail { get; set; } // Email do provedor OAuth (pode ser diferente do Email principal)
+    
     // Navigation properties
     public virtual ICollection<UserOrganization> UserOrganizations { get; set; } = new List<UserOrganization>();
     public virtual ICollection<Promoter> Promoters { get; set; } = new List<Promoter>();

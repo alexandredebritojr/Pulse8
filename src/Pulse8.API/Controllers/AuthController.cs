@@ -196,4 +196,107 @@ public class AuthController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// Realiza login usando Google OAuth
+    /// </summary>
+    [HttpPost("oauth/google")]
+    public async Task<ActionResult<LoginResponse>> GoogleOAuthLogin([FromBody] GoogleOAuthLoginCommand command)
+    {
+        try
+        {
+            _logger.LogInformation("Recebida requisição de login OAuth do Google");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("ModelState inválido para login OAuth do Google");
+                return BadRequest(ModelState);
+            }
+
+            var result = await _mediator.Send(command);
+            
+            if (result.IsFailure)
+            {
+                _logger.LogWarning("Login OAuth do Google falhou: {Error}", result.Error);
+                return Unauthorized(new { message = result.Error });
+            }
+
+            _logger.LogInformation("Login OAuth do Google realizado com sucesso");
+            return Ok(result.Value);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erro ao processar login OAuth do Google");
+            return StatusCode(500, new { message = "Erro interno do servidor" });
+        }
+    }
+
+    /// <summary>
+    /// Realiza login usando Instagram OAuth
+    /// </summary>
+    [HttpPost("oauth/instagram")]
+    public async Task<ActionResult<LoginResponse>> InstagramOAuthLogin([FromBody] InstagramOAuthLoginCommand command)
+    {
+        try
+        {
+            _logger.LogInformation("Recebida requisição de login OAuth do Instagram");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("ModelState inválido para login OAuth do Instagram");
+                return BadRequest(ModelState);
+            }
+
+            var result = await _mediator.Send(command);
+            
+            if (result.IsFailure)
+            {
+                _logger.LogWarning("Login OAuth do Instagram falhou: {Error}", result.Error);
+                return Unauthorized(new { message = result.Error });
+            }
+
+            _logger.LogInformation("Login OAuth do Instagram realizado com sucesso");
+            return Ok(result.Value);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erro ao processar login OAuth do Instagram");
+            return StatusCode(500, new { message = "Erro interno do servidor" });
+        }
+    }
+
+    /// <summary>
+    /// Valida dados OAuth do Google (sem fazer login)
+    /// Usado para verificar se o usuário existe e obter dados para preencher o cadastro
+    /// </summary>
+    [HttpPost("oauth/google/validate")]
+    public async Task<ActionResult<object>> ValidateGoogleOAuth([FromBody] ValidateGoogleOAuthCommand command)
+    {
+        try
+        {
+            _logger.LogInformation("Recebida requisição de validação OAuth do Google");
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogWarning("ModelState inválido para validação OAuth do Google");
+                return BadRequest(ModelState);
+            }
+
+            var result = await _mediator.Send(command);
+            
+            if (result.IsFailure)
+            {
+                _logger.LogWarning("Validação OAuth do Google falhou: {Error}", result.Error);
+                return BadRequest(new { message = result.Error });
+            }
+
+            _logger.LogInformation("Validação OAuth do Google realizada com sucesso");
+            return Ok(result.Value);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Erro ao processar validação OAuth do Google");
+            return StatusCode(500, new { message = "Erro interno do servidor" });
+        }
+    }
+
 }

@@ -32,6 +32,15 @@ public class UserRepositoryAdapter : IUserRepository
             .FirstOrDefaultAsync(u => u.Email == email, cancellationToken);
     }
 
+    public async Task<User?> GetByOAuthAsync(string provider, string oauthId, CancellationToken cancellationToken = default)
+    {
+        return await _context.Users
+            .Include(u => u.UserOrganizations)
+                .ThenInclude(uo => uo.Organization)
+            .Include(u => u.Promoters)
+            .FirstOrDefaultAsync(u => u.OAuthProvider == provider && u.OAuthId == oauthId, cancellationToken);
+    }
+
     public async Task<User> AddAsync(User user, CancellationToken cancellationToken = default)
     {
         _context.Users.Add(user);

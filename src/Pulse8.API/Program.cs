@@ -53,6 +53,9 @@ public class Program
             });
         });
 
+        // Add HttpClient for OAuth
+        builder.Services.AddHttpClient();
+
         // Add Application services
         builder.Services.AddApplicationServices();
 

@@ -65,17 +65,26 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
             }
 
             // Criar usuário primeiro (Etapa 1)
+            // Se tiver OAuth, não precisa de senha (PasswordHash vazio)
+            var passwordHash = string.IsNullOrEmpty(request.Password) 
+                ? string.Empty 
+                : _passwordHasher.HashPassword(request.Password);
+            
             var user = new User
             {
                 Id = Guid.NewGuid(),
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 Email = request.UserEmail,
-                PasswordHash = _passwordHasher.HashPassword(request.Password),
+                PasswordHash = passwordHash,
                 Phone = request.UserPhone ?? string.Empty,
                 Document = request.Document ?? string.Empty,
                 ProfilePicture = request.ProfilePicture,
-                Status = UserStatus.Active
+                Status = UserStatus.Active,
+                // Dados OAuth (se fornecidos)
+                OAuthProvider = request.OAuthProvider,
+                OAuthId = request.OAuthId,
+                OAuthEmail = request.OAuthEmail ?? request.UserEmail
             };
 
             // Salvar usuário no banco

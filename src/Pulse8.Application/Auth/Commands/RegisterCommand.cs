@@ -28,6 +28,11 @@ public class RegisterCommand : IRequest<Result<RegisterResponse>>
     // Dados específicos para promoter (cadastro via invite)
     public Guid? OrganizationId { get; set; }
     public string? UserType { get; set; } // "promoter", "admin", "organizer"
+    
+    // Dados OAuth (opcional - usado quando usuário se cadastra via OAuth)
+    public string? OAuthProvider { get; set; } // "Google", "Instagram", etc.
+    public string? OAuthId { get; set; } // ID do usuário no provedor OAuth
+    public string? OAuthEmail { get; set; } // Email do provedor OAuth
 }
 
 public class RegisterResponse

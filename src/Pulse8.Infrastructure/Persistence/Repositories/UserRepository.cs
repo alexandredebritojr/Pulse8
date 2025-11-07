@@ -93,6 +93,14 @@ public class UserRepository : IRepository<User>
             .FirstOrDefaultAsync(u => u.Email == email);
     }
 
+    public async Task<User?> GetByOAuthAsync(string provider, string oauthId)
+    {
+        return await _context.Users
+            .Include(u => u.UserOrganizations)
+                .ThenInclude(uo => uo.Organization)
+            .FirstOrDefaultAsync(u => u.OAuthProvider == provider && u.OAuthId == oauthId);
+    }
+
     public async Task<IEnumerable<User>> GetByOrganizationAsync(Guid organizationId)
     {
         return await _context.Users

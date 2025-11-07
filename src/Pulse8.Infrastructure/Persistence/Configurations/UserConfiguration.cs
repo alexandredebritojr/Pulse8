@@ -35,6 +35,16 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             
         builder.Property(e => e.ProfilePicture)
             .HasMaxLength(500);
+        
+        // Configurar campos OAuth
+        builder.Property(e => e.OAuthProvider)
+            .HasMaxLength(100);
+            
+        builder.Property(e => e.OAuthId)
+            .HasMaxLength(255);
+            
+        builder.Property(e => e.OAuthEmail)
+            .HasMaxLength(255);
             
         builder.Property(e => e.Status)
             .HasConversion<int>();
@@ -42,6 +52,14 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         // Configurar índices
         builder.HasIndex(e => e.Email).IsUnique();
         builder.HasIndex(e => e.Document);
+        
+        // Índice composto para busca OAuth
+        builder.HasIndex(e => new { e.OAuthProvider, e.OAuthId })
+            .HasFilter("\"OAuthProvider\" IS NOT NULL AND \"OAuthId\" IS NOT NULL");
+        
+        // Índice para OAuthEmail
+        builder.HasIndex(e => e.OAuthEmail)
+            .HasFilter("\"OAuthEmail\" IS NOT NULL");
         
         // Configurar relacionamentos
         builder.HasMany(e => e.UserOrganizations)
