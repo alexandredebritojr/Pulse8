@@ -120,6 +120,29 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginRes
             _logger.LogInformation("UserResponse created - OrganizationId: {OrgId}, UserOrganizationType: {Type}, UserOrganizationTypeName: {TypeName}", 
                 userResponse.OrganizationId, userResponse.UserOrganizationType, userResponse.UserOrganizationTypeName);
 
+            // Criar lista de organizações do usuário
+            var userOrganizationsList = new List<UserOrganizationInfo>();
+            if (user.UserOrganizations != null && user.UserOrganizations.Any())
+            {
+                foreach (var uo in user.UserOrganizations)
+                {
+                    // Garantir que a organização foi carregada
+                    if (uo.Organization != null)
+                    {
+                        userOrganizationsList.Add(new UserOrganizationInfo
+                        {
+                            OrganizationId = uo.OrganizationId,
+                            OrganizationName = uo.Organization.Name,
+                            UserOrganizationType = (int)uo.Type,
+                            UserOrganizationTypeName = uo.Type.ToString(),
+                            Status = uo.Status.ToString()
+                        });
+                    }
+                }
+                
+                _logger.LogInformation("Total de organizações encontradas: {Count}", userOrganizationsList.Count);
+            }
+
             // Gerar token JWT
             var token = _jwtTokenGenerator.GenerateToken(userResponse);
             var expiresAt = DateTime.UtcNow.AddMinutes(60);
@@ -130,7 +153,8 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginRes
             {
                 Token = token,
                 ExpiresAt = expiresAt,
-                User = userResponse
+                User = userResponse,
+                UserOrganizations = userOrganizationsList
             };
 
             return Result<LoginResponse>.Success(response);

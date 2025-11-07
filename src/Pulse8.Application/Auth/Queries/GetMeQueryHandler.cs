@@ -36,6 +36,18 @@ public class GetMeQueryHandler : IRequestHandler<GetMeQuery, Result<UserResponse
             // Buscar a primeira organização ativa do usuário
             var userOrganization = user.UserOrganizations?.FirstOrDefault(uo => uo.Status == UserOrganizationStatus.Active);
             
+            // Se o usuário não tem UserOrganization, pode ser um promoter sem organização
+            // Nesse caso, retornamos null para organizationId mas mantemos a possibilidade de ser promoter
+            int? userOrgType = null;
+            string? userOrgTypeName = null;
+            
+            if (userOrganization != null)
+            {
+                userOrgType = (int)userOrganization.Type;
+                userOrgTypeName = userOrganization.Type.ToString();
+            }
+            // Se não tem UserOrganization, não assumimos tipo (será tratado no frontend)
+            
             // Mapear para UserResponse
             var userResponse = new UserResponse
             {
@@ -46,12 +58,13 @@ public class GetMeQueryHandler : IRequestHandler<GetMeQuery, Result<UserResponse
                 Status = user.Status.ToString().ToLower(),
                 OrganizationId = userOrganization?.OrganizationId,
                 LastLogin = user.LastLoginAt,
-                UserOrganizationType = userOrganization != null ? (int)userOrganization.Type : null,
-                UserOrganizationTypeName = userOrganization?.Type.ToString(),
+                UserOrganizationType = userOrgType,
+                UserOrganizationTypeName = userOrgTypeName,
                 ProfilePicture = user.ProfilePicture
             };
-
-            _logger.LogInformation("Usuário encontrado: {Email}", user.Email);
+            
+            _logger.LogInformation("Usuário encontrado: {Email}, UserOrganizations count: {Count}, OrganizationId: {OrgId}, UserOrgType: {Type}", 
+                user.Email, user.UserOrganizations?.Count ?? 0, userResponse.OrganizationId, userResponse.UserOrganizationType);
             return Result<UserResponse>.Success(userResponse);
         }
         catch (Exception ex)

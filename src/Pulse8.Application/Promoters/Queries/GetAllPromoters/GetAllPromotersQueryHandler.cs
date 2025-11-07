@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Pulse8.Application.Common.Interfaces;
 using Pulse8.Application.Common.Models;
+using Pulse8.Domain.Entities;
 
 namespace Pulse8.Application.Promoters.Queries.GetAllPromoters;
 
@@ -25,6 +26,7 @@ public class GetAllPromotersQueryHandler : IRequestHandler<GetAllPromotersQuery,
 
         var query = _context.Promoters
             .Include(ep => ep.User)
+                .ThenInclude(u => u.UserOrganizations)
             .Include(ep => ep.Event)
             .Include(ep => ep.MarketingCampaign)
             .Where(ep => ep.Event.OrganizationId == _currentUserService.OrganizationId);
@@ -66,10 +68,24 @@ public class GetAllPromotersQueryHandler : IRequestHandler<GetAllPromotersQuery,
         };
 
         // Apply pagination
-        var promoters = await query
+        var promotersData = await query
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
-            .Select(ep => new PromoterDto
+            .ToListAsync(cancellationToken);
+
+        // Map to DTO with UserOrganization status
+        var promoters = promotersData.Select(ep =>
+        {
+            // Buscar o UserOrganization da organização atual
+            var userOrganization = ep.User.UserOrganizations
+                .FirstOrDefault(uo => uo.OrganizationId == _currentUserService.OrganizationId);
+
+            // Usar o status do UserOrganization se existir, caso contrário usar o status do Promoter
+            var status = userOrganization != null 
+                ? (PromoterStatus)userOrganization.Status 
+                : ep.Status;
+
+            return new PromoterDto
             {
                 Id = ep.Id,
                 PromoterCode = ep.PromoterCode,
@@ -77,7 +93,7 @@ public class GetAllPromotersQueryHandler : IRequestHandler<GetAllPromotersQuery,
                 CommissionRate = ep.CommissionRate,
                 TotalSales = ep.TotalSales,
                 TotalCommission = ep.TotalCommission,
-                Status = ep.Status,
+                Status = status,
                 EventId = ep.EventId,
                 EventName = ep.Event.Name,
                 UserId = ep.UserId,
@@ -85,9 +101,13 @@ public class GetAllPromotersQueryHandler : IRequestHandler<GetAllPromotersQuery,
                 UserEmail = ep.User.Email,
                 UserPhone = ep.User.Phone,
                 CampaignId = ep.MarketingCampaignId,
-                CampaignName = ep.MarketingCampaign != null ? ep.MarketingCampaign.Name : null
-            })
-            .ToListAsync(cancellationToken);
+                CampaignName = ep.MarketingCampaign != null ? ep.MarketingCampaign.Name : null,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = null,
+                CreatedBy = null,
+                UpdatedBy = null
+            };
+        }).ToList();
 
         var totalPages = (int)Math.Ceiling((double)totalCount / request.PageSize);
 

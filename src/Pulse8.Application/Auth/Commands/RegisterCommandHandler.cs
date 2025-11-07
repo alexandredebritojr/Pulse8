@@ -47,9 +47,8 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
                 return Result<RegisterResponse>.Failure("Email do usuário já está em uso");
             }
 
-            // Verificar se é cadastro de promoter (via invite)
-            var isPromoterRegistration = request.OrganizationId.HasValue && 
-                                        !string.IsNullOrEmpty(request.UserType) && 
+            // Verificar se é cadastro de promoter (via invite ou direto)
+            var isPromoterRegistration = !string.IsNullOrEmpty(request.UserType) && 
                                         request.UserType.ToLower() == "promoter";
 
             // Se não for promoter, validar CNPJ da organização
@@ -83,23 +82,32 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
             await _userRepository.AddAsync(user, cancellationToken);
             _logger.LogInformation("Usuário criado: {UserId}", user.Id);
 
-            Organization organization;
-            UserOrganizationType userOrgType;
+            Organization? organization = null;
+            UserOrganizationType? userOrgType = null;
 
             if (isPromoterRegistration)
             {
-                // Para promoter, usar organização existente do invite
-                organization = await _context.Organizations
-                    .FirstOrDefaultAsync(o => o.Id == request.OrganizationId!.Value, cancellationToken);
-                
-                if (organization == null)
+                // Para promoter, verificar se tem organizationId (via invite) ou não (cadastro direto)
+                if (request.OrganizationId.HasValue)
                 {
-                    _logger.LogError("Organização não encontrada: {OrganizationId}", request.OrganizationId);
-                    return Result<RegisterResponse>.Failure("Organização do convite não encontrada");
-                }
+                    // Promoter com invite: usar organização existente do invite
+                    organization = await _context.Organizations
+                        .FirstOrDefaultAsync(o => o.Id == request.OrganizationId!.Value, cancellationToken);
+                    
+                    if (organization == null)
+                    {
+                        _logger.LogError("Organização não encontrada: {OrganizationId}", request.OrganizationId);
+                        return Result<RegisterResponse>.Failure("Organização do convite não encontrada");
+                    }
 
-                userOrgType = UserOrganizationType.Promoter;
-                _logger.LogInformation("Usando organização existente: {OrganizationId}", organization.Id);
+                    userOrgType = UserOrganizationType.Promoter;
+                    _logger.LogInformation("Usando organização existente: {OrganizationId}", organization.Id);
+                }
+                else
+                {
+                    // Promoter direto (sem invite): não criar organização nem UserOrganization
+                    _logger.LogInformation("Cadastro de promoter direto - sem organização");
+                }
             }
             else
             {
@@ -124,23 +132,45 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
                 userOrgType = UserOrganizationType.Admin;
             }
 
-            // Criar associação com organização
-            var userOrganization = new UserOrganization
+            // Criar associação com organização (só se houver organização)
+            if (organization != null && userOrgType.HasValue)
             {
-                Id = Guid.NewGuid(),
-                UserId = user.Id,
-                OrganizationId = organization.Id,
-                Type = userOrgType,
-                Status = UserOrganizationStatus.Active,
-            };
+                var userOrganization = new UserOrganization
+                {
+                    Id = Guid.NewGuid(),
+                    UserId = user.Id,
+                    OrganizationId = organization.Id,
+                    Type = userOrgType.Value,
+                    Status = UserOrganizationStatus.Active,
+                };
 
-            await _context.UserOrganizations.AddAsync(userOrganization, cancellationToken);
-            _logger.LogInformation("UserOrganization criada: {UserOrganizationId}, Tipo: {Type}, Status: Active", 
-                userOrganization.Id, userOrgType);
+                await _context.UserOrganizations.AddAsync(userOrganization, cancellationToken);
+                _logger.LogInformation("UserOrganization criada: {UserOrganizationId}, Tipo: {Type}, Status: Active", 
+                    userOrganization.Id, userOrgType.Value);
+            }
+            else
+            {
+                _logger.LogInformation("Promoter cadastrado sem organização - UserOrganization não criada");
+            }
             
             await _context.SaveChangesAsync(cancellationToken);
 
             // Mapear para UserResponse
+            // Se for promoter, sempre retornar o tipo como Promoter, mesmo sem organização
+            int? finalUserOrgType = null;
+            string? finalUserOrgTypeName = null;
+            
+            if (isPromoterRegistration)
+            {
+                finalUserOrgType = (int)UserOrganizationType.Promoter;
+                finalUserOrgTypeName = UserOrganizationType.Promoter.ToString();
+            }
+            else if (organization != null && userOrgType.HasValue)
+            {
+                finalUserOrgType = (int)userOrgType.Value;
+                finalUserOrgTypeName = userOrgType.Value.ToString();
+            }
+            
             var userResponse = new UserResponse
             {
                 Id = user.Id,
@@ -148,10 +178,10 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result<Re
                 LastName = user.LastName,
                 Email = user.Email,
                 Status = user.Status.ToString().ToLower(),
-                OrganizationId = organization.Id,
+                OrganizationId = organization?.Id,
                 ProfilePicture = user.ProfilePicture,
-                UserOrganizationType = (int)userOrgType,
-                UserOrganizationTypeName = userOrgType.ToString()
+                UserOrganizationType = finalUserOrgType,
+                UserOrganizationTypeName = finalUserOrgTypeName
             };
 
             // Gerar token JWT
