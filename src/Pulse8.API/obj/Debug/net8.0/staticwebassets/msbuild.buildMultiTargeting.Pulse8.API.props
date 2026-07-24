@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\Pulse8.API.props" />
-</Project>
