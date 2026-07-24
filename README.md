@@ -1,205 +1,121 @@
-# Pulse8 — API para gestão de eventos
+# Pulse8 — Event Management API
 
-> Backend REST para centralizar a operação de organizações que produzem eventos: planejamento, pessoas, agenda, fornecedores, marketing e resultado financeiro.
+REST backend for organizations that produce events. It centralizes planning,
+people, schedules, suppliers, marketing, and financial results. The Next.js
+frontend is maintained in a separate repository; see the
+[integration guide](INTEGRATION_GUIDE.md).
 
-![.NET](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-Web_API-512BD4?logo=dotnet&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15%2B-4169E1?logo=postgresql&logoColor=white)
-![Architecture](https://img.shields.io/badge/architecture-Clean_Architecture-0B7285)
-![Pattern](https://img.shields.io/badge/pattern-CQRS%20%2B%20MediatR-0B7285)
+## Scope
 
-## Contexto
-
-O Pulse8 resolve a fragmentação da operação de eventos. A API organiza informações por organização e oferece recursos para gerir o ciclo de vida de um evento — da criação e escala à gestão de convidados, orçamento, receitas, despesas e divulgação.
-
-O frontend é um projeto Next.js separado e se integra a esta API. Veja o [guia de integração](INTEGRATION_GUIDE.md).
-
-## Demonstração técnica
-
-| Área | Capacidades expostas pela API |
-| --- | --- |
-| Identidade | Cadastro, login JWT, recuperação/troca de senha e OAuth com Google e Instagram |
-| Organizações e usuários | Organizações, usuários e vínculos entre ambos |
-| Eventos | CRUD de eventos, promotores, convidados, agenda e convites por e-mail |
-| Operação | Pessoas, fornecedores e programação |
-| Financeiro | Orçamentos, categorias, despesas e receitas |
-| Marketing | Campanhas, ativos e posts |
-| Observabilidade | Health check, logs estruturados com Serilog e documentação OpenAPI/Swagger |
-
-## Arquitetura
-
-O projeto adota separação de responsabilidades inspirada em Clean Architecture e usa CQRS com MediatR para manter as regras de aplicação independentes da camada HTTP e de persistência.
-
-```text
-Cliente Web (Next.js, repositório externo)
-                │ HTTP / JSON + JWT
-                ▼
-┌───────────────────────────────────────────┐
-│ Pulse8.API                                │
-│ Controllers · Swagger · CORS · Auth · DI   │
-└─────────────────────┬─────────────────────┘
-                      ▼
-┌───────────────────────────────────────────┐
-│ Pulse8.Application                        │
-│ Commands/Queries · DTOs · Validators       │
-│ MediatR · FluentValidation · AutoMapper    │
-└─────────────────────┬─────────────────────┘
-                      ▼
-┌───────────────────────────────────────────┐
-│ Pulse8.Domain                             │
-│ Entidades · Enums · Regras de domínio      │
-└─────────────────────▲─────────────────────┘
-                      │
-┌─────────────────────┴─────────────────────┐
-│ Pulse8.Infrastructure                     │
-│ EF Core · PostgreSQL · Repositórios        │
-│ JWT · E-mail · Integrações                 │
-└───────────────────────────────────────────┘
-```
-
-### Organização do repositório
-
-```text
-.
-├── Pulse8.sln
-├── src/
-│   ├── Pulse8.API/             # Host ASP.NET Core e controllers
-│   ├── Pulse8.Application/     # Casos de uso CQRS e validações
-│   ├── Pulse8.Domain/          # Modelo de domínio
-│   ├── Pulse8.Infrastructure/  # EF Core, integrações e repositórios
-│   ├── init-scripts/           # Inicialização local do PostgreSQL
-│   └── Scripts/                # Scripts SQL operacionais
-├── docker-compose-alternative.yml
-├── docker-compose-offline.yml
-└── INTEGRATION_GUIDE.md
-```
+The API provides JWT login, password recovery, Google/Instagram OAuth,
+organization and user management, events, guests and invitations, people,
+suppliers, schedules, budgets, expenses, revenue, marketing, audit data, health
+checks, structured logs, and OpenAPI/Swagger documentation.
 
 ## Stack
 
-| Categoria | Tecnologias |
-| --- | --- |
-| Plataforma | .NET 8, C#, ASP.NET Core Web API |
-| Arquitetura | Clean Architecture, CQRS, MediatR |
-| Validação e mapeamento | FluentValidation, AutoMapper |
-| Dados | Entity Framework Core 8, Npgsql, PostgreSQL |
-| Segurança | JWT Bearer, ASP.NET Core Authorization, Google OAuth, Instagram OAuth |
-| E-mail | SendGrid ou SMTP via MailKit |
-| Observabilidade | Serilog (console e arquivos; suporte a sink PostgreSQL) |
-| Contrato da API | OpenAPI/Swagger |
-| Containers | Docker multi-stage, PostgreSQL 15 Alpine, pgAdmin |
+- .NET 8, C#, ASP.NET Core Web API
+- Clean Architecture, CQRS, MediatR, FluentValidation, and AutoMapper
+- Entity Framework Core 8, Npgsql, and PostgreSQL 15+
+- JWT Bearer authentication, SendGrid or SMTP via MailKit, and Serilog
+- Docker multi-stage builds, PostgreSQL 15 Alpine, and pgAdmin
 
-## Início rápido
+## Architecture
 
-### Pré-requisitos
+```text
+src/
+├── Pulse8.API/             # ASP.NET Core host, controllers, Swagger, CORS
+├── Pulse8.Application/     # CQRS use cases, DTOs, validators
+├── Pulse8.Domain/          # entities, enums, domain rules
+├── Pulse8.Infrastructure/  # EF Core, integrations, repositories
+├── init-scripts/           # local PostgreSQL initialization
+└── Scripts/                # operational SQL scripts
+```
 
-- [.NET SDK 8](https://dotnet.microsoft.com/download/dotnet/8.0)
-- PostgreSQL 15+ **ou** Docker/Compose
-- Uma string de conexão PostgreSQL
+The API layer depends on Application and Infrastructure; Application and
+Infrastructure keep business rules in Domain. HTTP/JSON and JWT connect the
+external frontend to the API.
 
-### 1. Suba o banco local com Docker (opcional)
+## Quick start
+
+Requirements: .NET SDK 8, PostgreSQL 15+ or Docker/Compose, and a PostgreSQL
+connection string.
 
 ```bash
+# Optional local database
 docker compose -f docker-compose-alternative.yml up -d
-```
 
-Isso disponibiliza PostgreSQL em `localhost:5432` e pgAdmin em `http://localhost:8080`. Para somente o banco, use:
-
-```bash
-docker compose -f docker-compose-offline.yml up -d
-```
-
-> O `docker-compose.yml` raiz está vazio neste momento; use explicitamente um dos arquivos acima.
-
-### 2. Configure segredos fora do controle de versão
-
-Não use valores de exemplo ou configurações versionadas como segredos de produção. Prefira variáveis de ambiente ou User Secrets:
-
-```bash
+# Configure non-versioned development values
 export ConnectionStrings__DefaultConnection='Host=localhost;Port=5432;Database=Pulse8Db;Username=postgres;Password=postgres'
-export Jwt__Key='gere-uma-chave-aleatoria-com-pelo-menos-32-caracteres'
+export Jwt__Key='generate-a-random-key-with-at-least-32-characters'
 export Jwt__Issuer='Pulse8'
 export Jwt__Audience='Pulse8Users'
 export ALLOWED_ORIGINS='http://localhost:3000'
-```
 
-Alternativamente, `DATABASE_URL` é aceito quando `ConnectionStrings__DefaultConnection` não estiver definido. As configurações de e-mail aceitam `Email__Provider` (`SMTP` para SMTP; o padrão é SendGrid) e as respectivas credenciais.
-
-### 3. Restaure, compile e execute
-
-```bash
 dotnet restore Pulse8.sln
 dotnet build Pulse8.sln
 dotnet run --project src/Pulse8.API
 ```
 
-Em desenvolvimento, a API usa `http://localhost:5000` e `https://localhost:5001`.
+Development endpoints:
 
-| Recurso | URL |
+| Resource | URL |
 | --- | --- |
 | Swagger UI | `https://localhost:5001/swagger` |
 | OpenAPI JSON | `https://localhost:5001/swagger/v1/swagger.json` |
 | Health check | `https://localhost:5001/health` |
 
-> A aplicação executa `EnsureCreatedAsync()` na inicialização. Ainda não há migrations EF Core no repositório; para ambientes controlados, a evolução de schema deve ser planejada antes de produção.
+`DATABASE_URL` is accepted when `ConnectionStrings__DefaultConnection` is not
+set. Email configuration supports `Email__Provider` (`SMTP` or SendGrid) and
+its associated credentials. Do not commit production secrets.
 
 ## API
 
-Todos os endpoints ficam sob `/api`. O Swagger é a fonte navegável de contratos e payloads; os principais grupos são:
+All endpoints are under `/api`. Swagger is the source of truth for full request
+and response contracts.
 
-| Grupo | Prefixo |
+| Area | Prefix |
 | --- | --- |
-| Autenticação | `/api/auth` |
-| Eventos e convites | `/api/events`, `/api/events/{eventId}/invites` |
-| Financeiro e orçamento | `/api/finance`, `/api/budget` |
+| Authentication | `/api/auth` |
+| Events and invitations | `/api/events`, `/api/events/{eventId}/invites` |
+| Finance and budgeting | `/api/finance`, `/api/budget` |
 | Marketing | `/api/marketing` |
-| Operação | `/api/people`, `/api/guests`, `/api/promoters`, `/api/schedule`, `/api/suppliers` |
-| Administração | `/api/organizations`, `/api/users`, `/api/user-organizations` |
+| Operations | `/api/people`, `/api/guests`, `/api/promoters`, `/api/schedule`, `/api/suppliers` |
+| Administration | `/api/organizations`, `/api/users`, `/api/user-organizations` |
 
-Para endpoints protegidos, envie o token recebido no login:
+Protected endpoints require `Authorization: Bearer <token>`.
 
-```http
-Authorization: Bearer <token>
-```
+## Containers
 
-## Execução em container
+`src/Pulse8.API/Dockerfile` builds a multi-stage image that exposes port 8080.
+Use `docker-compose-alternative.yml` for PostgreSQL plus pgAdmin, or
+`docker-compose-offline.yml` for PostgreSQL only. The root `docker-compose.yml`
+is currently empty.
 
-O `src/Pulse8.API/Dockerfile` gera uma imagem multi-stage e expõe a porta `8080`:
+## Production readiness
 
-```bash
-docker build -f src/Pulse8.API/Dockerfile -t pulse8-api .
-docker run --rm -p 8080:8080 \
-  -e ConnectionStrings__DefaultConnection='Host=host.docker.internal;Port=5432;Database=Pulse8Db;Username=postgres;Password=postgres' \
-  -e Jwt__Key='gere-uma-chave-aleatoria-com-pelo-menos-32-caracteres' \
-  pulse8-api
-```
+This repository demonstrates backend design but is not production-ready without
+further work: rotate any previously exposed credentials and clean Git history;
+enforce authorization and organization isolation consistently; replace
+`EnsureCreatedAsync()` with controlled migrations; add unit, integration, and
+contract tests; implement CI, dependency/secret scanning, rate limiting, error
+handling, metrics, tracing, and backup/restore procedures. The integration guide
+mentions refresh tokens, but no corresponding endpoint is currently exposed.
 
-## Segurança e prontidão para produção
+## AI-assisted development
 
-Este repositório demonstra decisões importantes de backend, mas uma avaliação honesta identifica itens a concluir antes de produção:
+AI tools were used as productivity support for research, documentation drafts,
+and code review. Architecture decisions, functional validation, security review,
+and accountability remain human responsibilities.
 
-- [ ] Rotacionar imediatamente credenciais que tenham sido versionadas e removê-las do histórico/configuração rastreada; usar secret manager no deploy.
-- [ ] Aplicar autorização de forma consistente em todos os controllers e testar isolamento por organização.
-- [ ] Substituir `EnsureCreatedAsync()` por migrations versionadas e pipeline de aplicação controlado.
-- [ ] Implementar testes unitários, de integração e de contrato — não há projeto de testes no estado atual.
-- [ ] Adicionar CI para build, testes, análise estática e varredura de dependências/segredos.
-- [ ] Definir rate limiting, política de erros, métricas/tracing e estratégia de backup/restore.
-- [ ] Revisar documentação de autenticação: o guia de integração menciona refresh token, mas o endpoint correspondente não está exposto atualmente.
+## Additional documentation
 
-Esses pontos são intencionais para tornar riscos e próximos passos explícitos, em vez de apresentar o projeto como pronto para produção sem a cobertura necessária.
+- [Frontend ↔ API integration](INTEGRATION_GUIDE.md)
+- [Docker setup](DOCKER_SETUP.md)
+- [Docker troubleshooting](TROUBLESHOOTING_DOCKER.md)
+- [Expense category scripts](src/Scripts/README_ExpenseCategories.md)
 
-## Desenvolvimento assistido por IA
+## License
 
-Este projeto foi desenvolvido com assistência de IA como ferramenta de produtividade: exploração de alternativas, estruturação de documentação, geração de rascunhos e revisão de código. As decisões de arquitetura, validação funcional, revisão de segurança e responsabilidade pelo resultado permanecem humanas.
-
-Para uma avaliação técnica, o README prioriza evidências verificáveis no código, transparência sobre limitações e decisões que um time poderia evoluir com segurança.
-
-## Documentação complementar
-
-- [Integração frontend ↔ API](INTEGRATION_GUIDE.md)
-- [Setup do Docker](DOCKER_SETUP.md)
-- [Troubleshooting Docker](TROUBLESHOOTING_DOCKER.md)
-- [Scripts de categorias de despesa](src/Scripts/README_ExpenseCategories.md)
-
-## Licença
-
-Não há arquivo de licença no repositório. Adicione uma licença explícita antes de distribuir ou reutilizar o código.
+No license file is currently included. Add an explicit license before
+redistributing or reusing the code.
