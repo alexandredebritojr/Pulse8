@@ -1,0 +1,20 @@
+# .NET build and IDE artifacts
+**/bin/
+**/obj/
+.vs/
+
+# Runtime logs
+logs/
+**/logs/
+*.log
+
+# Local and secret configuration
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+
+# User-specific files
+*.user
+*.suo

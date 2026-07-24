@@ -39,6 +39,13 @@ public static class CreateAdminUser
         context.Organizations.Add(organization);
         await context.SaveChangesAsync(); // Salvar organização primeiro
 
+        var initialPassword = Environment.GetEnvironmentVariable("ADMIN_INITIAL_PASSWORD");
+        if (string.IsNullOrWhiteSpace(initialPassword))
+        {
+            throw new InvalidOperationException(
+                "Defina ADMIN_INITIAL_PASSWORD antes de executar a criação do usuário administrador.");
+        }
+
         // Criar usuário admin
         var adminUser = new User
         {
@@ -46,7 +53,7 @@ public static class CreateAdminUser
             FirstName = "Admin",
             LastName = "Sistema",
             Email = "admin@pulse8.com",
-            PasswordHash = passwordHasher.HashPassword("admin123"),
+            PasswordHash = passwordHasher.HashPassword(initialPassword),
             Phone = "(11) 99999-9999",
             Document = "000.000.000-00",
             Status = UserStatus.Active
@@ -68,6 +75,5 @@ public static class CreateAdminUser
 
         Console.WriteLine("Usuário admin criado com sucesso!");
         Console.WriteLine("Email: admin@pulse8.com");
-        Console.WriteLine("Senha: admin123");
     }
 }
